@@ -1,6 +1,16 @@
+
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Lock, User, Sparkles, ShieldCheck, CalendarDays, MapPin, Eye, EyeOff } from 'lucide-react';
+import {
+  Lock,
+  User,
+  Sparkles,
+  ShieldCheck,
+  CalendarDays,
+  MapPin,
+  Eye,
+  EyeOff,
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useEvent } from '../context/EventContext';
 import { useToast } from '../context/ToastContext';
@@ -22,6 +32,7 @@ export default function LoginPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     if (!username.trim() || !password) {
       setError('Enter both your username and password.');
       return;
@@ -29,6 +40,7 @@ export default function LoginPage() {
 
     setSubmitting(true);
     setError('');
+
     try {
       const user = await login(username.trim(), password);
       toast.success(`Welcome back, ${user.full_name}.`);
@@ -48,27 +60,32 @@ export default function LoginPage() {
       <div className="fixed -bottom-32 right-1/4 h-[28rem] w-[28rem] rounded-full bg-neon-blue/20 blur-[140px] pointer-events-none" />
 
       <div className="relative z-10 w-full max-w-md">
-        {/* Branding Header */}
+        {/* Official Branding */}
         <div className="text-center mb-8">
           <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-neon-purple via-indigo-500 to-neon-cyan p-[2px] shadow-glow-purple mb-4">
             <div className="h-full w-full rounded-[14px] bg-obsidian-950 flex items-center justify-center">
               <Sparkles className="h-8 w-8 text-purple-300" />
             </div>
           </div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-cyan-300/90">
-            {eventInfo?.college_name}
+
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-cyan-300/90">
+            Ellenki College of Engineering and Technology
           </p>
-          <h1 className="mt-1.5 font-display text-4xl font-bold tracking-tight neon-gradient-text">
-            {eventInfo?.event_name}
+
+          <h1 className="mt-2 font-display text-4xl font-bold tracking-tight neon-gradient-text">
+            FRESHWAVE 2K27
           </h1>
+
           <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
-            {eventInfo?.tagline}
+            {eventInfo?.tagline || 'THE ULTIMATE FRESHERS EXPERIENCE'}
           </p>
+
           <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-3 text-[11px] text-slate-400">
             <span className="inline-flex items-center gap-1">
               <CalendarDays className="h-3.5 w-3.5 text-purple-400" />
               {eventInfo?.event_date}
             </span>
+
             <span className="inline-flex items-center gap-1">
               <MapPin className="h-3.5 w-3.5 text-cyan-400" />
               {eventInfo?.venue}
@@ -79,7 +96,10 @@ export default function LoginPage() {
         {/* Login Card */}
         <div className="glass-panel neon-border-glow p-6 sm:p-8">
           <div className="mb-6">
-            <h2 className="font-display text-xl font-bold text-white">Staff Sign In</h2>
+            <h2 className="font-display text-xl font-bold text-white">
+              Staff Sign In
+            </h2>
+
             <p className="text-xs text-slate-400 mt-1">
               Authorized portal for Administrators, Registration Operators, and Gate Staff.
             </p>
@@ -93,8 +113,10 @@ export default function LoginPage() {
               >
                 Username
               </label>
+
               <div className="relative">
                 <User className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+
                 <input
                   id="login-username"
                   type="text"
@@ -115,8 +137,10 @@ export default function LoginPage() {
               >
                 Password
               </label>
+
               <div className="relative">
                 <Lock className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+
                 <input
                   id="login-password"
                   type={showPwd ? 'text' : 'password'}
@@ -126,13 +150,18 @@ export default function LoginPage() {
                   placeholder="Enter your password"
                   className="w-full rounded-xl bg-obsidian-900/90 border border-slate-700/70 focus:border-neon-purple/70 focus:ring-2 focus:ring-neon-purple/40 pl-10 pr-11 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition-colors"
                 />
+
                 <button
                   type="button"
                   onClick={() => setShowPwd((v) => !v)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 p-1"
                   aria-label={showPwd ? 'Hide password' : 'Show password'}
                 >
-                  {showPwd ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showPwd ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
                 </button>
               </div>
             </div>
@@ -143,7 +172,12 @@ export default function LoginPage() {
               </div>
             ) : null}
 
-            <Button type="submit" size="lg" loading={submitting} className="w-full mt-2">
+            <Button
+              type="submit"
+              size="lg"
+              loading={submitting}
+              className="w-full mt-2"
+            >
               Sign In to Dashboard
             </Button>
           </form>
