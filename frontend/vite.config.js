@@ -1,7 +1,13 @@
 
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+
+const keyPath = './.cert/192.168.1.4-key.pem';
+const certPath = './.cert/192.168.1.4.pem';
+
+const hasHttpsCertificates =
+  existsSync(keyPath) && existsSync(certPath);
 
 export default defineConfig({
   plugins: [react()],
@@ -11,10 +17,13 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
 
-    https: {
-      key: readFileSync('./.cert/192.168.1.4-key.pem'),
-      cert: readFileSync('./.cert/192.168.1.4.pem'),
-    },
+    // Enable local HTTPS only when certificates are available.
+    https: hasHttpsCertificates
+      ? {
+        key: readFileSync(keyPath),
+        cert: readFileSync(certPath),
+      }
+      : undefined,
 
     proxy: {
       '/api': {
